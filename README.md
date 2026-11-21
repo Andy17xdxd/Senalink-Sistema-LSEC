@@ -1,4 +1,4 @@
-# 🤟 Senalink - Sistema Web de Comunicación Bidireccional en LSEC
+# 🤟 Señalink - Sistema Web de Comunicación Bidireccional en LSEC
 
 > **Universidad Central del Ecuador (UCE)**  
 > **Beneficiario:** Hospital del Día - UCE  
