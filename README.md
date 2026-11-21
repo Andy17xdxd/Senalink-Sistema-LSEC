@@ -2,7 +2,7 @@
 
 > **Universidad Central del Ecuador (UCE)**  
 > **Beneficiario:** Hospital del Día - UCE  
-> **Metodología de Desarrollo:** Scrum (Semestre Oct 2026 – Feb 2027)
+> **Metodología de Desarrollo:** Scrum 
 
 ---
 
