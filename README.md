@@ -8,7 +8,7 @@
 
 ## 📋 Descripción del Proyecto
 
-**Senalink** es un sistema web diseñado para mejorar la accesibilidad y eliminar las barreras de comunicación en los procesos de atención médica entre personas con discapacidad auditiva usuarias de la **Lengua de Señas Ecuatoriana (LSEC)** y el personal médico/administrativo del **Hospital del Día de la Universidad Central del Ecuador**.
+**Señalink** es un sistema web diseñado para mejorar la accesibilidad y eliminar las barreras de comunicación en los procesos de atención médica entre personas con discapacidad auditiva usuarias de la **Lengua de Señas Ecuatoriana (LSEC)** y el personal médico/administrativo del **Hospital del Día de la Universidad Central del Ecuador**.
 
 ### ✨ Características Principales
 * **Traducción LSEC a Texto/Voz:** Reconocimiento visual en tiempo real de señas médicas en LSEC mediante visión artificial y presentación en texto/voz para el personal de salud.
