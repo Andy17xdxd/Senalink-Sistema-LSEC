@@ -1,6 +1,6 @@
 # Señalink - Sistema Web de Comunicación Bidireccional en LSEC
 
-**Universidad Central del Ecuador (UCE)** · Beneficiario: Hospital del Día - UCE · Metodología: Scrum (Semestre Oct 2026 – Feb 2027)
+**Universidad Central del Ecuador (UCE)** 
 
 ---
 
