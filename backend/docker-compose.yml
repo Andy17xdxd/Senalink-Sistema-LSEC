@@ -1,0 +1,21 @@
+# PostgreSQL local para desarrollo:  docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    container_name: senalink-db
+    environment:
+      POSTGRES_USER: senalink
+      POSTGRES_PASSWORD: senalink_dev
+      POSTGRES_DB: senalink
+    ports:
+      - "5432:5432"
+    volumes:
+      - senalink_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U senalink -d senalink"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  senalink_pgdata:
