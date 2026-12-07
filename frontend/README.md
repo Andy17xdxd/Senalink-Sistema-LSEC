@@ -1,16 +1,100 @@
-# React + Vite
+# SeñaLink - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+SeñaLink es una propuesta de sistema de comunicación inclusiva orientada a facilitar la interacción entre personas con discapacidad auditiva y el personal de atención del Hospital del Día de la Universidad Central del Ecuador (UCE), mediante el apoyo de la Lengua de Señas Ecuatoriana (LSEC).
 
-Currently, two official plugins are available:
+Este repositorio contiene el desarrollo de la interfaz frontend del sistema.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologías utilizadas
 
-## React Compiler
+- React 19
+- Vite
+- JavaScript
+- HTML5
+- CSS3
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades implementadas
 
-## Expanding the Oxlint configuration
+Actualmente, la interfaz cuenta con:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Pantalla de bienvenida e inicio de sesión demostrativo.
+- Interfaz de atención para el personal de recepción.
+- Activación de cámara desde el navegador.
+- Frases de atención rápida.
+- Envío de mensajes personalizados.
+- Visualización de mensajes para el paciente.
+- Ventana independiente para mostrar los mensajes al paciente.
+- Sincronización de mensajes entre las ventanas.
+- Reproducción de mensajes mediante voz sintética.
+
+## Requisitos
+
+Para ejecutar el proyecto se necesita:
+
+- Node.js.
+- npm.
+- Un navegador web actualizado.
+
+## Instalación
+
+1. Clonar el repositorio:
+
+   ```bash
+   git clone https://github.com/Andy17xdxd/Senalink-Sistema-LSEC.git
+   ```
+
+2. Ingresar a la carpeta del frontend:
+
+   ```bash
+   cd Senalink-Sistema-LSEC/frontend
+   ```
+
+3. Instalar las dependencias:
+
+   ```bash
+   npm install
+   ```
+
+## Ejecución en desarrollo
+
+Iniciar el servidor local:
+
+```bash
+npm run dev
+```
+
+Vite mostrará la dirección local para abrir el sistema en el navegador.
+
+## Otros comandos
+
+Construir la versión de producción:
+
+```bash
+npm run build
+```
+
+Ejecutar la revisión de código:
+
+```bash
+npm run lint
+```
+
+Previsualizar la compilación:
+
+```bash
+npm run preview
+```
+
+## Estado actual del desarrollo
+
+El frontend cuenta con una interfaz funcional y componentes de interacción demostrativos.
+
+**Importante:** Algunas funcionalidades todavía no están conectadas con la lógica definitiva del sistema. El inicio de sesión es demostrativo, la cámara permite obtener vídeo pero no realiza reconocimiento automático de señas y las frases rápidas no generan traducciones reales a LSEC.
+
+La integración con el procesamiento de lengua de señas y los servicios del backend queda pendiente de desarrollo.
+
+## Proyecto académico
+
+**Proyecto:** SeñaLink  
+**Institución:** Universidad Central del Ecuador (UCE)  
+**Área de aplicación:** Hospital del Día UCE  
+**Módulo:** Frontend
