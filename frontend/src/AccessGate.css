@@ -1,0 +1,1462 @@
+.access-shell {
+  --access-cobalt: #244b8f;
+  --access-white: #fff;
+  --access-light: rgb(36 75 143 / 5%);
+  --access-orange: #e9825b;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--access-light);
+  color: var(--access-cobalt);
+font-family: 'Source Sans 3', sans-serif;
+}
+
+.connection-lines {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.connection-wave {
+  fill: none;
+  stroke: var(--access-cobalt);
+  stroke-width: 12;
+  stroke-linecap: round;
+  opacity: 0.035;
+}
+
+.connection-path {
+  fill: none;
+  stroke: var(--access-cobalt);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-dasharray: 6 15;
+  opacity: 0.16;
+  animation: connection-flow 38s linear infinite;
+}
+
+.connection-path.path-two {
+  animation-delay: -11s;
+}
+
+.connection-path.path-three {
+  animation-delay: -23s;
+}
+
+.connection-nodes circle {
+  fill: var(--access-cobalt);
+  opacity: 0.34;
+  animation: node-breathe 5.5s ease-in-out infinite alternate;
+}
+
+.connection-nodes circle:nth-child(3n) {
+  fill: var(--access-orange);
+  animation-delay: -2.2s;
+}
+
+.connection-nodes circle:nth-child(2n) {
+  animation-delay: -3.4s;
+}
+
+.moving-node-blue {
+  fill: var(--access-cobalt);
+}
+
+.moving-node-orange {
+  fill: var(--access-orange);
+}
+
+@keyframes connection-flow {
+  to { stroke-dashoffset: -252; }
+}
+
+@keyframes node-breathe {
+  from { opacity: 0.2; }
+  to { opacity: 0.48; }
+}
+
+.institutional-header {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  padding: 1.1rem clamp(1.25rem, 4vw, 3.5rem);
+  pointer-events: none;
+}
+
+.uce-crest {
+  display: block;
+  width: clamp(3.25rem, 5vw, 4.5rem);
+  height: clamp(3.25rem, 5vw, 4.5rem);
+  object-fit: contain;
+}
+
+.brand-panel {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 46%;
+  background: var(--access-cobalt);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.access-brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  width: min(90vw, 720px);
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  transition: left 720ms cubic-bezier(0.16, 1, 0.3, 1), color 400ms ease;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.8rem, 2.3vw, 1.75rem);
+}
+
+.brand-name {
+  color: var(--access-cobalt);
+  font-size: clamp(2.8rem, 6.4vw, 5.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: var(--access-orange);
+}
+
+.brand-tagline {
+  max-width: min(90vw, 42rem);
+  margin-top: 1.35rem;
+  color: var(--access-cobalt);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.primary-access-button,
+.submit-access-button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--access-cobalt);
+  color: var(--access-white);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.primary-access-button {
+  min-width: 210px;
+  padding: 0.9rem 1.3rem 0.9rem 1.5rem;
+  box-shadow: 0 8px 20px rgb(36 75 143 / 18%);
+}
+
+.primary-access-button svg,
+.back-to-welcome svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.primary-access-button:hover,
+.submit-access-button:hover {
+  background: var(--access-cobalt);
+  box-shadow: 0 4px 12px rgb(36 75 143 / 14%);
+}
+
+.primary-access-button:hover svg {
+  transform: translateX(3px);
+}
+
+.primary-access-button svg {
+  transition: transform 160ms ease;
+}
+
+.login-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 60%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex: 0 0 60%;
+  flex-direction: column;
+  justify-content: center;
+  margin-inline-start: auto;
+  padding: 3.5rem clamp(2rem, 6vw, 6.5rem);
+  background: var(--access-white);
+  opacity: 0;
+  transform: translateX(35px);
+  transition: opacity 420ms ease 150ms, transform 650ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+}
+
+.back-to-welcome {
+  position: absolute;
+  top: 2rem;
+  left: clamp(2rem, 7vw, 7.5rem);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--access-cobalt);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back-to-welcome:hover,
+.recover-password:hover,
+.password-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.login-content {
+  width: min(100%, 460px);
+  margin-inline: auto;
+}
+
+.login-content h1 {
+  color: var(--access-cobalt);
+  font-family: 'Sora', 'Source Sans 3', sans-serif;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.login-intro {
+  margin-top: 0.7rem;
+  color: rgb(36 75 143 / 82%);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+}
+
+.login-form label {
+  margin-bottom: 0.5rem;
+  color: var(--access-cobalt);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.login-form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgb(36 75 143 / 30%);
+  border-radius: 8px;
+  background: var(--access-white);
+  color: var(--access-cobalt);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.login-form input::placeholder {
+  color: rgb(36 75 143 / 64%);
+  opacity: 1;
+}
+
+.login-form input:focus-visible {
+  border-color: var(--access-cobalt);
+  outline: 3px solid rgb(36 75 143 / 30%);
+  outline-offset: 2px;
+}
+
+.password-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.password-label-row label {
+  margin-bottom: 0.5rem;
+}
+
+.password-toggle,
+.recover-password {
+  min-height: 40px;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--access-cobalt);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.recover-password {
+  align-self: flex-end;
+  margin-top: 0.45rem;
+}
+
+.submit-access-button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 1.45rem;
+  padding: 0.9rem 1rem;
+  background: var(--access-orange);
+  color: var(--access-cobalt);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.submit-access-button:hover {
+  background: var(--access-cobalt);
+  color: var(--access-white);
+}
+
+.submit-access-button:active {
+  transform: translateY(1px);
+}
+
+.demo-note,
+.access-notice {
+  margin-top: 1.1rem;
+  color: rgb(36 75 143 / 78%);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.access-notice {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgb(36 75 143 / 24%);
+  border-radius: 8px;
+  background: rgb(36 75 143 / 4%);
+  color: var(--access-cobalt);
+}
+
+.access-shell.is-login .brand-panel {
+  width: 40%;
+  background: transparent;
+  clip-path: inset(0 0 0 0);
+}
+
+.access-shell.is-login {
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--access-white);
+}
+
+.access-shell.is-login .access-brand {
+  left: 20%;
+  width: min(36vw, 500px);
+  align-items: center;
+  color: var(--access-cobalt);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.access-shell.is-login .brand-name,
+.access-shell.is-login .brand-tagline {
+  color: var(--access-cobalt);
+}
+
+.access-shell.is-login .brand-name span {
+  color: var(--access-orange);
+}
+
+.access-shell.is-login .brand-lockup {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.access-shell.is-login .brand-name {
+  font-size: clamp(2.5rem, 4.2vw, 3.8rem);
+}
+
+.access-shell.is-login .brand-tagline {
+  max-width: 16ch;
+  font-size: 1.15rem;
+}
+
+.access-shell.is-login .login-panel {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.access-shell.is-login .login-institution-pill {
+  background: var(--access-cobalt);
+  color: var(--access-white);
+}
+
+.primary-access-button:focus-visible,
+.submit-access-button:focus-visible,
+.back-to-welcome:focus-visible,
+.recover-password:focus-visible,
+.password-toggle:focus-visible {
+  outline: 3px solid var(--access-cobalt);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .access-shell {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .institutional-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "university hospital"
+      "crest crest";
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .uce-crest {
+    grid-area: crest;
+    width: 3rem;
+    height: 3rem;
+    justify-self: center;
+  }
+
+  .brand-panel {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 38svh;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .access-brand {
+    top: 37%;
+    width: min(94vw, 620px);
+  }
+
+  .brand-name {
+    font-size: clamp(2.45rem, 10vw, 4rem);
+  }
+
+  .brand-tagline {
+    max-width: min(90vw, 35rem);
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 4.1vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .access-shell.is-login .brand-panel {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .access-shell.is-login .access-brand {
+    position: fixed;
+    top: 19svh;
+    left: 50%;
+    width: min(92vw, 520px);
+    transform: translate(-50%, -50%);
+  }
+
+  .access-shell.is-login .brand-lockup {
+    flex-direction: row;
+    gap: 0.8rem;
+  }
+
+  .access-shell.is-login .brand-name {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .access-shell.is-login .brand-tagline {
+    margin-top: 0.45rem;
+    font-size: 0.95rem;
+  }
+
+  .login-panel {
+    width: 100%;
+    min-height: 62vh;
+    min-height: 62svh;
+    align-self: flex-end;
+    flex: 1 0 62svh;
+    margin: 38svh 0 0;
+    padding: 5.2rem 1.35rem 2rem;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(24px);
+    transition: opacity 350ms ease 100ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1) 50ms;
+  }
+
+  .back-to-welcome {
+    top: 0.8rem;
+    left: 1.2rem;
+  }
+
+  .login-content {
+    max-width: 460px;
+    padding-block: 0.4rem;
+  }
+
+  .login-content h1 {
+    font-size: 2rem;
+  }
+
+  .access-shell.is-login .login-panel {
+    transform: translateY(0);
+  }
+
+  .access-shell.is-login .access-brand {
+    top: 19svh;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-lockup {
+    gap: 0.55rem;
+  }
+
+  .brand-name {
+    font-size: 2.25rem;
+  }
+
+  .login-panel {
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .connection-path,
+  .connection-nodes circle {
+    animation: none !important;
+  }
+
+  .moving-nodes {
+    display: none;
+  }
+}
+
+/* Portada de marca y composición institucional */
+.brand-panel {
+  z-index: 1;
+}
+
+.institutional-header {
+  z-index: 6;
+  inset: 1.2rem 50% auto auto;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+  transform: translateX(50%);
+}
+
+.university-title,
+.hospital-title {
+  max-width: 14rem;
+  margin: 0;
+  color: var(--access-cobalt);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.77rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.uce-crest {
+  width: 4.1rem;
+  height: 4.1rem;
+}
+
+.login-header {
+  inset: 1.15rem 2rem auto auto;
+  max-width: calc(54% - 3rem);
+  justify-content: flex-end;
+  transform: none;
+}
+
+.login-header .uce-crest {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.access-brand {
+  left: clamp(2rem, 7vw, 7rem);
+  width: min(45vw, 650px);
+  z-index: 4;
+  align-items: flex-start;
+  text-align: left;
+  transform: translateY(-50%);
+  transition: left 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1), color 350ms ease;
+}
+
+.brand-name {
+  font-family: 'Sora', 'Source Sans 3', sans-serif;  
+  font-weight: 800;
+  letter-spacing: -0.065em;
+}
+
+.brand-tagline {
+  max-width: 100%;
+  margin-top: 1rem;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.primary-access-button {
+  min-width: 218px;
+  margin-top: 1.25rem;
+  background: var(--access-orange);
+  color: var(--access-cobalt);
+  font-family: 'Source Sans 3', sans-serif;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.primary-access-button:hover {
+  background: var(--access-orange);
+}
+
+.access-shell.is-login .access-brand {
+  left: 23%;
+  width: min(90vw, 720px);
+  align-items: center;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.access-shell.is-login .brand-tagline {
+  text-align: center;
+}
+
+.access-shell.is-login .login-panel {
+  z-index: 4;
+  background: transparent;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+.access-shell.is-login .brand-panel {
+  z-index: 1;
+  overflow: hidden;
+}
+
+.access-shell.is-login .access-brand {
+  z-index: 4;
+}
+
+.access-shell.is-login .institutional-header {
+  z-index: 6;
+}
+
+.login-panel .login-content,
+.login-panel .back-to-welcome {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ajustes de proporción de la segunda revisión */
+.institutional-header {
+  gap: 1.2rem;
+}
+
+.university-title,
+.hospital-title {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.university-title {
+  color: var(--access-cobalt);
+}
+
+.hospital-title {
+  color: var(--access-cobalt);
+}
+
+.institutional-header:not(.login-header) .uce-crest {
+  width: 2.55rem;
+  height: 2.55rem;
+}
+
+.login-header {
+  inset: 1.15rem 2rem auto 2rem;
+  width: auto;
+  max-width: none;
+  justify-content: space-between;
+  gap: 0;
+  transform: none;
+}
+
+.login-header .uce-crest {
+  order: 1;
+  width: 2.55rem;
+  height: 2.55rem;
+}
+
+.brand-lockup {
+  justify-content: flex-start;
+  gap: 0.65rem;
+}
+
+.brand-name {
+  font-size: clamp(2.65rem, 5.45vw, 4.75rem);
+}
+
+.brand-tagline {
+  margin-top: 0.45rem;
+  line-height: 1.25;
+}
+
+.access-shell.is-login .brand-lockup {
+  flex-direction: row;
+  gap: 0.7rem;
+}
+
+.access-shell.is-login .brand-mark {
+  display: block;
+  width: clamp(2.8rem, 4vw, 3.5rem);
+  height: clamp(2.8rem, 4vw, 3.5rem);
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.login-institution-pill {
+  position: absolute;
+  z-index: 5;
+  top: -3.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  background: var(--access-cobalt);
+  color: var(--access-white);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.login-panel .login-content .back-to-welcome {
+  align-self: center;
+  justify-content: center;
+  margin: 0.7rem 0 0;
+  padding: 0.4rem 0.8rem;
+  color: var(--access-cobalt);
+}
+
+.login-panel .login-content .back-to-welcome svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 760px) {
+  .institutional-header:not(.login-header) {
+    gap: 0.6rem;
+  }
+
+  .institutional-header:not(.login-header) .uce-crest {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .university-title,
+  .hospital-title {
+    font-size: 0.62rem;
+  }
+
+  .login-header {
+    inset: 0.7rem 0.8rem auto 0.8rem;
+  }
+
+  .login-header .uce-crest {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .brand-lockup {
+    gap: 0.45rem;
+  }
+
+  .brand-name {
+    font-size: clamp(2.3rem, 8.1vw, 3.35rem);
+  }
+
+  .access-shell.is-login .brand-lockup {
+    flex-direction: row;
+  }
+
+  .login-institution-pill {
+    top: -2.4rem;
+    left: 50%;
+    font-size: 0.64rem;
+  }
+
+  .institutional-header:not(.login-header) .uce-crest {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .institutional-header {
+    inset: 0.75rem 50% auto auto;
+    max-width: calc(100% - 1rem);
+    gap: 0.55rem;
+  }
+
+  .university-title,
+  .hospital-title {
+    max-width: 7.4rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
+
+  .uce-crest {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .login-header {
+    inset: 0.7rem 0.8rem auto auto;
+    max-width: calc(100% - 1.6rem);
+    gap: 0.45rem;
+  }
+
+  .login-header .uce-crest {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .access-brand {
+    top: 48%;
+    left: 50%;
+    width: min(90vw, 600px);
+    align-items: center;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .brand-lockup {
+    gap: 0.65rem;
+  }
+
+  .brand-name {
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+  }
+
+  .brand-tagline {
+    margin-top: 0.75rem;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .primary-access-button {
+    min-height: 48px;
+    margin-top: 0.9rem;
+  }
+
+  .access-shell.is-login .access-brand {
+    top: 19svh;
+    left: 50%;
+    width: min(92vw, 520px);
+    align-items: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .access-shell.is-login .brand-lockup {
+    flex-direction: row;
+  }
+
+  .access-shell.is-login .brand-name {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .access-shell.is-login .brand-tagline {
+    font-size: 0.95rem;
+  }
+}
+
+/* Alineación fina del encabezado y la navegación de acceso */
+.access-shell.is-login .login-header {
+  left: calc(40% + 2rem);
+  right: 2rem;
+  justify-content: flex-end;
+}
+
+.access-shell.is-login .login-header .uce-crest {
+  margin-inline-start: auto;
+}
+
+.login-panel .login-content .back-to-welcome {
+  position: static;
+  z-index: auto;
+  align-self: flex-start;
+  margin: 0.35rem 0 0.55rem -0.5rem;
+}
+
+@media (max-width: 760px) {
+  .access-shell.is-login .login-header {
+    left: 0.8rem;
+    right: 0.8rem;
+  }
+}
+
+/* Portada: hero en dos columnas, ilustración completa y movimiento ambiental sutil. */
+.access-shell:not(.is-login) {
+  background: #fff;
+  color: #244b8f;
+  font-family: 'Source Sans 3', sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.25rem);
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: clamp(6.25rem, 12dvh, 8rem) clamp(1.5rem, 6vw, 6rem) clamp(1.5rem, 4dvh, 3rem);
+  overflow-x: clip;
+  overflow-y: clip;
+}
+
+.access-shell:not(.is-login) > .institutional-header {
+  inset: 1.3rem clamp(1.5rem, 6vw, 6rem) auto auto;
+  display: flex;
+  width: auto;
+  max-width: calc(100% - 3rem);
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  pointer-events: none;
+}
+
+.access-shell:not(.is-login) .cover-institutional-label {
+  color: var(--access-cobalt);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.access-shell:not(.is-login) > .access-brand {
+  position: absolute;
+  top: 1.35rem;
+  left: clamp(1.5rem, 6vw, 7rem);
+  display: block;
+  width: auto;
+  align-items: flex-start;
+  transform: none;
+  text-align: left;
+  transition: top 650ms cubic-bezier(0.16, 1, 0.3, 1), left 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1), color 350ms ease;
+}
+
+.access-shell:not(.is-login) .brand-lockup {
+  justify-content: flex-start;
+  gap: 0.65rem;
+}
+
+.access-shell:not(.is-login) .brand-mark {
+  display: block;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.access-shell:not(.is-login) .brand-name {
+  color: #244b8f;
+  font-family: 'Sora', 'Source Sans 3', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.access-shell:not(.is-login) .brand-name span {
+  color: #e9825b;
+}
+
+.access-shell:not(.is-login) .welcome-content {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  width: min(100%, 45rem);
+  margin-left: clamp(0rem, 5vw, 5rem);
+  opacity: 1;
+  transform: translateY(0);
+  animation: welcome-content-in 380ms ease-out both;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.access-shell:not(.is-login) .welcome-content h1 {
+  max-width: 14ch;
+  color: #244b8f;
+  font-family: 'Sora', 'Source Sans 3', sans-serif;
+  font-size: clamp(2.8rem, 5.4vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.access-shell:not(.is-login) .welcome-content p {
+  max-width: 56ch;
+  margin-top: 1.15rem;
+  color: #244b8f;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.access-shell:not(.is-login) .primary-access-button {
+  min-width: 13rem;
+  min-height: 3.25rem;
+  margin-top: 1.65rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #e9825b;
+  border-radius: 0.5rem;
+  background: #e9825b;
+  color: #244b8f;
+  box-shadow: none;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.access-shell:not(.is-login) .primary-access-button svg {
+  color: currentColor;
+}
+
+.access-shell:not(.is-login) .primary-access-button:hover {
+  background: #244b8f;
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(36 75 143 / 14%);
+  transform: translateY(-1px);
+}
+
+.access-shell:not(.is-login) .primary-access-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.access-shell:not(.is-login) .primary-access-button:focus-visible {
+  outline: 3px solid #244b8f;
+  outline-offset: 3px;
+}
+
+.access-shell.is-login .welcome-content {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+}
+
+.access-shell:not(.is-login) > .welcome-art {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 820px;
+  height: 100%;
+  max-height: 72dvh;
+  justify-self: center;
+  align-self: center;
+  overflow: clip;
+}
+
+.access-shell:not(.is-login) > .welcome-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes welcome-content-in {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .access-shell:not(.is-login) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(16rem, 44dvh);
+    gap: clamp(0.75rem, 2.5vh, 1.5rem);
+    height: auto;
+    min-height: 100dvh;
+    padding: 8rem clamp(1.25rem, 6vw, 3.5rem) 1.5rem;
+    overflow-y: auto;
+  }
+
+  .access-shell:not(.is-login) > .institutional-header {
+    inset: 4.7rem 1.5rem auto;
+    justify-content: flex-start;
+  }
+
+  .access-shell:not(.is-login) > .access-brand {
+    top: 1.2rem;
+    left: 1.5rem;
+  }
+
+  .access-shell:not(.is-login) .welcome-content {
+    width: min(100%, 42rem);
+    margin-left: 0;
+    align-self: start;
+  }
+
+  .access-shell:not(.is-login) .welcome-content h1 {
+    max-width: 13ch;
+    font-size: clamp(2.6rem, 7.5vw, 3.8rem);
+  }
+
+  .access-shell:not(.is-login) > .welcome-art {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 700px);
+    max-height: none;
+    justify-self: center;
+  }
+}
+
+.access-shell::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.access-shell.is-login {
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@media (max-height: 560px) and (min-width: 901px) {
+  .access-shell:not(.is-login) {
+    padding-block: clamp(4.8rem, 12dvh, 6rem) clamp(0.55rem, 2dvh, 0.9rem);
+  }
+
+  .access-shell:not(.is-login) > .access-brand {
+    top: 0.9rem;
+  }
+
+  .access-shell:not(.is-login) > .institutional-header {
+    top: 0.9rem;
+  }
+
+  .access-shell:not(.is-login) .welcome-content h1 {
+    font-size: clamp(2.2rem, 6dvh, 3.15rem);
+  }
+
+  .access-shell:not(.is-login) .welcome-content p {
+    margin-top: 0.8rem;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .access-shell:not(.is-login) .primary-access-button {
+    min-height: 2.9rem;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 900px) {
+  .access-shell:not(.is-login) {
+    padding-top: 8.2rem;
+    padding-bottom: 1rem;
+  }
+
+  .access-shell:not(.is-login) > .institutional-header {
+    top: 4.5rem;
+  }
+
+  .access-shell:not(.is-login) .welcome-content h1 {
+    font-size: clamp(2.25rem, 7vw, 3rem);
+  }
+
+  .access-shell:not(.is-login) .welcome-content p {
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .access-shell:not(.is-login) .primary-access-button {
+    min-height: 2.8rem;
+    margin-top: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .access-shell:not(.is-login) {
+    padding: 8.5rem 1.25rem 1.5rem;
+  }
+
+  .access-shell:not(.is-login) > .institutional-header {
+    inset: 4.2rem 1.25rem auto;
+  }
+
+  .access-shell:not(.is-login) > .access-brand {
+    top: 1rem;
+    left: 1.25rem;
+  }
+
+  .access-shell:not(.is-login) .brand-mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .access-shell:not(.is-login) .brand-name {
+    font-size: 1.55rem;
+  }
+
+  .access-shell:not(.is-login) .cover-institutional-label {
+    font-size: 0.75rem;
+  }
+
+  .access-shell:not(.is-login) .welcome-content h1 {
+    font-size: clamp(2.2rem, 10vw, 2.9rem);
+  }
+
+  .access-shell:not(.is-login) .welcome-content p {
+    margin-top: 0.85rem;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .access-shell:not(.is-login) .primary-access-button {
+    min-height: 3rem;
+    margin-top: 1.15rem;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 480px) {
+  .access-shell:not(.is-login) {
+    padding-top: 7.6rem;
+  }
+
+  .access-shell:not(.is-login) > .institutional-header {
+    top: 3.9rem;
+  }
+
+  .access-shell:not(.is-login) .welcome-content h1 {
+    font-size: clamp(2rem, 8vw, 2.45rem);
+  }
+
+  .access-shell:not(.is-login) .welcome-content p {
+    margin-top: 0.55rem;
+    font-size: 0.92rem;
+    line-height: 1.38;
+  }
+
+  .access-shell:not(.is-login) .primary-access-button {
+    min-height: 2.7rem;
+    margin-top: 0.75rem;
+  }
+}
+
+/* Keep the login split panels inside the live viewport while fitting the form. */
+.access-shell.is-login {
+  min-height: 0;
+  align-items: stretch;
+}
+
+.access-shell.is-login .login-panel {
+  height: 100%;
+  min-height: 0;
+  padding-block: clamp(0.75rem, 3vh, 2.25rem);
+}
+
+.access-shell.is-login .login-content h1 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.access-shell.is-login .login-intro {
+  margin-top: clamp(0.35rem, 1.2vh, 0.7rem);
+}
+
+.access-shell.is-login .login-form {
+  margin-top: clamp(0.7rem, 2vh, 1.5rem);
+}
+
+.access-shell.is-login .login-form label {
+  margin-bottom: 0.35rem;
+}
+
+.access-shell.is-login .login-form input {
+  min-height: clamp(44px, 7vh, 52px);
+  padding-block: clamp(0.55rem, 1.2vh, 0.8rem);
+}
+
+.access-shell.is-login .password-label-row {
+  margin-top: clamp(0.6rem, 1.8vh, 1rem);
+}
+
+.access-shell.is-login .password-toggle,
+.access-shell.is-login .recover-password {
+  min-height: clamp(36px, 5vh, 40px);
+}
+
+.access-shell.is-login .recover-password {
+  margin-top: 0.2rem;
+}
+
+.access-shell.is-login .submit-access-button {
+  min-height: clamp(46px, 7vh, 54px);
+  margin-top: clamp(0.75rem, 1.7vh, 1.15rem);
+  padding-block: 0.65rem;
+}
+
+.access-shell.is-login .demo-note,
+.access-shell.is-login .access-notice {
+  margin-top: clamp(0.55rem, 1.2vh, 0.9rem);
+}
+
+.access-shell.is-login .access-notice {
+  padding: 0.55rem 0.75rem;
+}
+
+.access-shell.is-login .login-panel .login-content .back-to-welcome {
+  min-height: 42px;
+  margin-top: 0.35rem;
+}
+
+@media (max-height: 680px) and (min-width: 761px) {
+
+  .access-shell.is-login .brand-name {
+    font-size: clamp(2.2rem, 5vh, 3.3rem);
+  }
+
+  .access-shell.is-login .brand-lockup {
+    gap: 0.55rem;
+  }
+
+  .access-shell.is-login .brand-tagline {
+    margin-top: 0.35rem;
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .access-shell.is-login {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow-x: clip;
+    overflow-y: clip;
+  }
+
+  .access-shell.is-login .access-brand {
+    top: 19dvh;
+  }
+
+  .access-shell.is-login .login-panel {
+    position: absolute;
+    inset: 38dvh 0 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-height: 62dvh;
+    flex: none;
+    align-self: auto;
+    margin: 0;
+    padding: clamp(3.7rem, 8dvh, 4.5rem) 1.2rem clamp(0.8rem, 2dvh, 1.25rem);
+    overflow-x: clip;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+}
+
+.access-shell.is-login .login-panel {
+  max-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.access-shell.is-login .login-panel::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.access-shell.is-login .submit-access-button:focus-visible,
+.access-shell.is-login .back-to-welcome:focus-visible,
+.access-shell.is-login .recover-password:focus-visible,
+.access-shell.is-login .password-toggle:focus-visible {
+  outline: 3px solid var(--access-cobalt);
+  outline-offset: 3px;
+}
+
+/* The login shell is viewport-sized; overflow belongs to its form panel only. */
+.access-shell.is-login {
+  overflow-y: clip;
+}
